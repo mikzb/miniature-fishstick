@@ -33,7 +33,7 @@
       this.sound = new SoundFX();
 
       // Shared UI state
-      this.mode = 'play'; // 'play' | 'puzzle'
+      this.mode = 'puzzle'; // 'puzzle' (default) | 'play'
       this.flipped = false;
       this.selectedSq = null;
       this.legalFromSelected = [];
@@ -59,7 +59,9 @@
       // Puzzle state
       this.puzzleIndex = 0;
       this.puzzleFilter = 'All';
-      this.solvedIds = new Set(safeGetStorage('pocketchess_solved_puzzles', []));
+      const validIds = new Set(PUZZLES.map(p => p.id));
+      const savedSolved = safeGetStorage('pocketchess_solved_puzzles', []).filter(id => validIds.has(id));
+      this.solvedIds = new Set(savedSolved);
       this.puzzleGame = new ChessGame();
       this.puzzlePhase = 'solving'; // 'setup' | 'solving' | 'explaining'
       this.puzzleSolIdx = 0;
@@ -73,7 +75,22 @@
       this._bindEvents();
       this._buildBotGrid();
       this._updateSoundIcon();
-      this._startTrainerGame();
+
+      // Prepare Trainer state quietly, then boot directly into Puzzle Mode
+      this._prepareTrainerDefaults();
+      this._loadPuzzle(this._findFirstUnsolvedIndex());
+    }
+
+    _findFirstUnsolvedIndex() {
+      const idx = PUZZLES.findIndex(p => !this.solvedIds.has(p.id));
+      return idx >= 0 ? idx : 0;
+    }
+
+    _prepareTrainerDefaults() {
+      const bot = BOT_LEVELS[this.botLevel];
+      this.el.botName.textContent = bot.name;
+      this.el.botElo.textContent = bot.elo;
+      this.el.userName.textContent = 'You (White)';
     }
 
     _cacheDom() {

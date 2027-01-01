@@ -11,16 +11,16 @@ A zero-dependency, 100% offline **plain HTML / CSS / JavaScript** chess trainer 
 
 ## Features
 
-### 1. Trainer Mode (Play vs. Engine)
+### 1. Tactical Puzzle Mode (Default) & Move-by-Move Explanations
+- **24 curated puzzles** (6 per tier across **Beginner**, **Intermediate**, **Advanced**, and **Master**, ratings 580 → 2080) covering Kiss of Death, Back-Rank Mate, Royal & Shadow Forks, Absolute Pin, Skewer, Discovered Attack, Removing the Defender, Queen Sacrifice, Twin Diagonal Fork, Anastasia's Mate, Promotion Mate, Knight Spring Mate, Philidor's Smothered Mate (both sides), En Passant Mate, Knight Underpromotion, Overloaded Queen Deflection, Boden's Mate, Légal's Trap, Morphy's Opera Game, Réti's Double Check, Zwischenzug, and Damiano's Immortal.
+- Automatically opens on the player's first unsolved puzzle, with animated opponent setup moves, progressive 2-stage hints (piece highlight → full arrow), and retry feedback.
+- **Interactive Move-by-Move Explanation Walkthrough** after solving (or via the **Explain** button): step through every move with `Prev` / `Next` / `Auto-Play`, colored board arrows illustrating threats and pins, per-move tactical explanations, and a key takeaway summary.
+
+### 2. Trainer Mode (Play vs. Engine)
 - **Built-in pure-JS engine (`FishLite`)** with tapered piece-square tables, iterative-deepening alpha-beta search, quiescence search, transposition table, and an opening book.
 - **4 Bot Personas**: *Pawn Bot (600)*, *Knight Bot (1050)*, *Rook Bot (1450)*, and *FishLite Pro (1850)*.
 - **Live Evaluation Bar** and **Chess.com-style Coach Feedback** (`★ Best Move`, `! Excellent`, `✓ Good`, `?! Inaccuracy`, `? Mistake`, `?? Blunder`) with one-tap **Show Best Arrow** and **Retry**.
 - **Interactive Move History** (tap any past move to inspect the board), **Hints**, **Undo**, **Flip Board**, and **Post-Game Accuracy Summary**.
-
-### 2. Tactical Puzzle Mode & Move-by-Move Explanations
-- **12 curated puzzles** across **Beginner**, **Intermediate**, **Advanced**, and **Master** ratings (Back-Rank Mate, Royal Fork, Absolute Pin, Skewer, Discovered Attack, Queen Sacrifice, Anastasia's Mate, Promotion Mate, Philidor's Smothered Mate, Knight Underpromotion, Boden's Mate, and Paul Morphy's Opera Game).
-- Animated opponent setup move, progressive 2-stage hints (piece highlight → full arrow), and retry feedback.
-- **Interactive Move-by-Move Explanation Walkthrough** after solving (or via the **Explain** button): step through every move with `Prev` / `Next` / `Auto-Play`, colored board arrows illustrating threats and pins, per-move tactical explanations, and a key takeaway summary.
 
 ## Project Structure
 

@@ -17,11 +17,11 @@
       </div>
 
       <nav class="mode-tabs" role="tablist" aria-label="App mode">
-        <button id="tab-play" class="mode-tab active" role="tab" aria-selected="true" data-mode="play">
-          Trainer
-        </button>
-        <button id="tab-puzzle" class="mode-tab" role="tab" aria-selected="false" data-mode="puzzle">
+        <button id="tab-puzzle" class="mode-tab active" role="tab" aria-selected="true" data-mode="puzzle">
           Puzzles
+        </button>
+        <button id="tab-play" class="mode-tab" role="tab" aria-selected="false" data-mode="play">
+          Trainer
         </button>
       </nav>
 
@@ -32,7 +32,7 @@
     </header>
 
     <!-- Context Strip (Opponent in Trainer mode / Puzzle Header in Puzzle mode) -->
-    <section id="trainer-top-strip" class="context-strip">
+    <section id="trainer-top-strip" class="context-strip hidden">
       <div class="player-info">
         <div id="bot-avatar" class="avatar bot-avatar">🤖</div>
         <div class="player-meta">
@@ -47,25 +47,25 @@
       <button id="btn-open-settings" class="pill-btn">Change Bot</button>
     </section>
 
-    <section id="puzzle-top-strip" class="context-strip hidden">
+    <section id="puzzle-top-strip" class="context-strip">
       <div class="puzzle-meta-left">
         <div class="puzzle-title-row">
-          <span id="puzzle-title" class="puzzle-title">Back-Rank Knock-Out</span>
+          <span id="puzzle-title" class="puzzle-title">Kiss of Death</span>
           <span id="puzzle-solved-badge" class="solved-pill hidden">✓ Solved</span>
         </div>
         <div class="puzzle-tags">
           <span id="puzzle-diff-badge" class="tag-pill diff-beginner">Beginner</span>
-          <span id="puzzle-rating-badge" class="tag-pill">★ 650</span>
-          <span id="puzzle-theme-badge" class="tag-pill theme-pill">Back-Rank Mate</span>
+          <span id="puzzle-rating-badge" class="tag-pill">★ 580</span>
+          <span id="puzzle-theme-badge" class="tag-pill theme-pill">Mate in 1</span>
         </div>
       </div>
       <button id="btn-puzzle-list-top" class="pill-btn">
-        <span id="puzzle-progress-count">0/12</span> ☰
+        <span id="puzzle-progress-count">0/24</span> ☰
       </button>
     </section>
 
     <!-- Coach Banner (Trainer Mode) -->
-    <section id="coach-banner" class="coach-banner">
+    <section id="coach-banner" class="coach-banner hidden">
       <div id="coach-badge" class="coach-badge cat-info">♞</div>
       <div class="coach-body">
         <div class="coach-title-row">
@@ -81,7 +81,7 @@
     </section>
 
     <!-- Puzzle Status Banner (Puzzle Mode — Solving State) -->
-    <section id="puzzle-status-banner" class="coach-banner hidden">
+    <section id="puzzle-status-banner" class="coach-banner">
       <div id="puzzle-status-badge" class="coach-badge cat-info">🧩</div>
       <div class="coach-body">
         <div class="coach-title-row">
@@ -95,7 +95,7 @@
     <!-- Board Stage (Eval Bar + 8x8 Chessboard + SVG Arrows) -->
     <main class="board-stage">
       <div class="board-pair">
-        <div id="eval-bar-wrap" class="eval-bar-wrap" aria-label="Position evaluation">
+        <div id="eval-bar-wrap" class="eval-bar-wrap hidden" aria-label="Position evaluation">
           <div class="eval-bar">
             <div id="eval-bar-white" class="eval-bar-white" style="height: 50%"></div>
             <span id="eval-bar-label" class="eval-bar-label">0.0</span>
@@ -119,7 +119,7 @@
     </main>
 
     <!-- Bottom Info Panel: Player Strip + Move History (Trainer) OR Walkthrough Card (Puzzle) -->
-    <section id="trainer-bottom-panel" class="bottom-info">
+    <section id="trainer-bottom-panel" class="bottom-info hidden">
       <div class="player-strip-compact">
         <div class="player-info">
           <div class="avatar user-avatar">♟</div>
@@ -168,7 +168,7 @@
     </section>
 
     <!-- Bottom Action Bar (Trainer Mode) -->
-    <footer id="trainer-controls" class="action-bar">
+    <footer id="trainer-controls" class="action-bar hidden">
       <button id="btn-new-game" class="act-btn">
         <span class="act-ico">＋</span>
         <span class="act-lbl">New</span>
@@ -188,7 +188,7 @@
     </footer>
 
     <!-- Bottom Action Bar (Puzzle Mode) -->
-    <footer id="puzzle-controls" class="action-bar hidden">
+    <footer id="puzzle-controls" class="action-bar">
       <button id="btn-puzzle-list" class="act-btn">
         <span class="act-ico">☰</span>
         <span class="act-lbl">Puzzles</span>
