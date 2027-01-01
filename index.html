@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>FishLite — Chess Trainer &amp; Puzzles</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">♞</span>
+        <span class="brand-name">FishLite</span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="App mode">
+        <button id="tab-play" class="mode-tab active" role="tab" aria-selected="true" data-mode="play">
+          Trainer
+        </button>
+        <button id="tab-puzzle" class="mode-tab" role="tab" aria-selected="false" data-mode="puzzle">
+          Puzzles
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="btn-flip" class="icon-btn" title="Flip Board" aria-label="Flip Board">⇅</button>
+        <button id="btn-sound" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Context Strip (Opponent in Trainer mode / Puzzle Header in Puzzle mode) -->
+    <section id="trainer-top-strip" class="context-strip">
+      <div class="player-info">
+        <div id="bot-avatar" class="avatar bot-avatar">🤖</div>
+        <div class="player-meta">
+          <div class="player-name-row">
+            <span id="bot-name" class="player-name">Rook Bot</span>
+            <span id="bot-elo" class="elo-pill">1450</span>
+            <span id="thinking-dot" class="thinking-pill hidden">thinking…</span>
+          </div>
+          <div id="top-captured" class="captured-row"></div>
+        </div>
+      </div>
+      <button id="btn-open-settings" class="pill-btn">Change Bot</button>
+    </section>
+
+    <section id="puzzle-top-strip" class="context-strip hidden">
+      <div class="puzzle-meta-left">
+        <div class="puzzle-title-row">
+          <span id="puzzle-title" class="puzzle-title">Back-Rank Knock-Out</span>
+          <span id="puzzle-solved-badge" class="solved-pill hidden">✓ Solved</span>
+        </div>
+        <div class="puzzle-tags">
+          <span id="puzzle-diff-badge" class="tag-pill diff-beginner">Beginner</span>
+          <span id="puzzle-rating-badge" class="tag-pill">★ 650</span>
+          <span id="puzzle-theme-badge" class="tag-pill theme-pill">Back-Rank Mate</span>
+        </div>
+      </div>
+      <button id="btn-puzzle-list-top" class="pill-btn">
+        <span id="puzzle-progress-count">0/12</span> ☰
+      </button>
+    </section>
+
+    <!-- Coach Banner (Trainer Mode) -->
+    <section id="coach-banner" class="coach-banner">
+      <div id="coach-badge" class="coach-badge cat-info">♞</div>
+      <div class="coach-body">
+        <div class="coach-title-row">
+          <span id="coach-label" class="coach-label">Ready to Train</span>
+          <span id="coach-eval-text" class="coach-eval-chip">0.0</span>
+        </div>
+        <p id="coach-tip" class="coach-tip">Make a move to play against the engine and get live move feedback.</p>
+      </div>
+      <div id="coach-actions" class="coach-inline-actions hidden">
+        <button id="btn-show-best" class="mini-btn" title="Show best move arrow">Best</button>
+        <button id="btn-retry-move" class="mini-btn accent" title="Undo and try again">Retry</button>
+      </div>
+    </section>
+
+    <!-- Puzzle Status Banner (Puzzle Mode — Solving State) -->
+    <section id="puzzle-status-banner" class="coach-banner hidden">
+      <div id="puzzle-status-badge" class="coach-badge cat-info">🧩</div>
+      <div class="coach-body">
+        <div class="coach-title-row">
+          <span id="puzzle-status-title" class="coach-label">White to Move</span>
+          <span id="puzzle-step-indicator" class="coach-eval-chip">Move 1</span>
+        </div>
+        <p id="puzzle-status-text" class="coach-tip">Find the winning tactic on the board!</p>
+      </div>
+    </section>
+
+    <!-- Board Stage (Eval Bar + 8x8 Chessboard + SVG Arrows) -->
+    <main class="board-stage">
+      <div class="board-pair">
+        <div id="eval-bar-wrap" class="eval-bar-wrap" aria-label="Position evaluation">
+          <div class="eval-bar">
+            <div id="eval-bar-white" class="eval-bar-white" style="height: 50%"></div>
+            <span id="eval-bar-label" class="eval-bar-label">0.0</span>
+          </div>
+        </div>
+
+        <div id="board-wrapper" class="board-wrapper">
+          <div id="board" class="chessboard" role="grid" aria-label="Chessboard"></div>
+          <svg id="board-arrows" class="board-arrows" viewBox="0 0 800 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+          <!-- Promotion Picker Overlay -->
+          <div id="promo-overlay" class="promo-overlay hidden" role="dialog" aria-label="Choose promotion piece">
+            <div class="promo-card">
+              <div class="promo-title">Promote Pawn</div>
+              <div id="promo-choices" class="promo-choices"></div>
+              <button id="promo-cancel" class="promo-cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Info Panel: Player Strip + Move History (Trainer) OR Walkthrough Card (Puzzle) -->
+    <section id="trainer-bottom-panel" class="bottom-info">
+      <div class="player-strip-compact">
+        <div class="player-info">
+          <div class="avatar user-avatar">♟</div>
+          <div class="player-meta">
+            <div class="player-name-row">
+              <span id="user-name" class="player-name">You (White)</span>
+              <span id="user-turn-pill" class="turn-pill">Your turn</span>
+            </div>
+            <div id="bottom-captured" class="captured-row"></div>
+          </div>
+        </div>
+        <div id="review-live-wrap" class="hidden">
+          <button id="btn-back-to-live" class="mini-btn accent">Return Live</button>
+        </div>
+      </div>
+
+      <div id="move-ribbon" class="move-ribbon" aria-label="Move history">
+        <span class="move-ribbon-empty">Moves will appear here…</span>
+      </div>
+    </section>
+
+    <!-- Puzzle Move-by-Move Explanation Walkthrough Panel -->
+    <section id="puzzle-explain-panel" class="explain-panel hidden">
+      <div class="explain-header">
+        <div class="explain-step-info">
+          <span id="explain-step-badge" class="step-badge">Step 1/3</span>
+          <span id="explain-move-san" class="san-badge">Nc7+</span>
+          <span id="explain-role-tag" class="role-tag role-player">Your Move</span>
+        </div>
+        <button id="btn-next-puzzle-inline" class="mini-btn green-btn">Next →</button>
+      </div>
+
+      <div class="explain-body">
+        <div id="explain-move-title" class="explain-move-title">Forking King &amp; Queen</div>
+        <p id="explain-move-text" class="explain-move-text"></p>
+        <div id="explain-takeaway" class="explain-takeaway hidden"></div>
+      </div>
+
+      <div class="explain-nav">
+        <button id="btn-exp-first" class="nav-step-btn" title="Start of puzzle">⏮</button>
+        <button id="btn-exp-prev" class="nav-step-btn" title="Previous move">◀ Prev</button>
+        <button id="btn-exp-play" class="nav-step-btn play-btn" title="Auto-play explanation">▶ Play</button>
+        <button id="btn-exp-next" class="nav-step-btn" title="Next move">Next ▶</button>
+        <button id="btn-exp-last" class="nav-step-btn" title="Final move">⏭</button>
+      </div>
+    </section>
+
+    <!-- Bottom Action Bar (Trainer Mode) -->
+    <footer id="trainer-controls" class="action-bar">
+      <button id="btn-new-game" class="act-btn">
+        <span class="act-ico">＋</span>
+        <span class="act-lbl">New</span>
+      </button>
+      <button id="btn-hint" class="act-btn">
+        <span class="act-ico">💡</span>
+        <span class="act-lbl">Hint</span>
+      </button>
+      <button id="btn-undo" class="act-btn">
+        <span class="act-ico">↶</span>
+        <span class="act-lbl">Undo</span>
+      </button>
+      <button id="btn-coach-toggle" class="act-btn active-toggle">
+        <span class="act-ico">★</span>
+        <span class="act-lbl">Coach On</span>
+      </button>
+    </footer>
+
+    <!-- Bottom Action Bar (Puzzle Mode) -->
+    <footer id="puzzle-controls" class="action-bar hidden">
+      <button id="btn-puzzle-list" class="act-btn">
+        <span class="act-ico">☰</span>
+        <span class="act-lbl">Puzzles</span>
+      </button>
+      <button id="btn-puzzle-hint" class="act-btn">
+        <span class="act-ico">💡</span>
+        <span class="act-lbl">Hint</span>
+      </button>
+      <button id="btn-puzzle-solution" class="act-btn">
+        <span class="act-ico">📖</span>
+        <span class="act-lbl">Explain</span>
+      </button>
+      <button id="btn-puzzle-retry" class="act-btn">
+        <span class="act-ico">↻</span>
+        <span class="act-lbl">Retry</span>
+      </button>
+    </footer>
+
+    <!-- Modal: Trainer Bot & Side Picker -->
+    <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="New Trainer Game">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2>New Trainer Game</h2>
+          <button class="modal-close" data-close="modal-settings" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-section">
+          <div class="section-label">Choose Opponent</div>
+          <div id="bot-grid" class="bot-grid"></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="section-label">Play As</div>
+          <div class="side-picker">
+            <button class="side-btn active" data-side="w">♔ White</button>
+            <button class="side-btn" data-side="r">🎲 Random</button>
+            <button class="side-btn" data-side="b">♚ Black</button>
+          </div>
+        </div>
+
+        <button id="btn-start-game" class="primary-btn">Start Game</button>
+      </div>
+    </div>
+
+    <!-- Modal: Puzzle Library -->
+    <div id="modal-puzzles" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Puzzle Library">
+      <div class="modal-sheet modal-sheet-tall">
+        <div class="modal-header">
+          <h2>Tactical Puzzles</h2>
+          <button class="modal-close" data-close="modal-puzzles" aria-label="Close">✕</button>
+        </div>
+
+        <div class="filter-bar" id="puzzle-filter-bar">
+          <button class="filter-chip active" data-diff="All">All</button>
+          <button class="filter-chip" data-diff="Beginner">Beginner</button>
+          <button class="filter-chip" data-diff="Intermediate">Intermediate</button>
+          <button class="filter-chip" data-diff="Advanced">Advanced</button>
+          <button class="filter-chip" data-diff="Master">Master</button>
+        </div>
+
+        <div id="puzzle-list-container" class="puzzle-list"></div>
+      </div>
+    </div>
+
+    <!-- Modal: Game Over Summary -->
+    <div id="modal-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Game Over">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2 id="gameover-title">Game Over</h2>
+          <button class="modal-close" data-close="modal-gameover" aria-label="Close">✕</button>
+        </div>
+        <p id="gameover-subtitle" class="gameover-subtitle"></p>
+        <div id="gameover-stats" class="gameover-stats"></div>
+        <div class="modal-btn-row">
+          <button id="btn-gameover-review" class="secondary-btn">Review Board</button>
+          <button id="btn-gameover-rematch" class="primary-btn">Rematch</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Classic script tags (zero ES module CORS issues on file:// or UE5 CEF) -->
+  <script src="js/chess-rules.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/pieces.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
